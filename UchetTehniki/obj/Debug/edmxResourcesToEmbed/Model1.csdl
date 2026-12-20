@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="UchetTehnikiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="C__MigrationHistory">
+    <Key>
+      <PropertyRef Name="MigrationId" />
+      <PropertyRef Name="ContextKey" />
+    </Key>
+    <Property Name="MigrationId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ContextKey" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Model" Type="Binary" MaxLength="Max" FixedLength="false" Nullable="false" />
+    <Property Name="ProductVersion" Type="String" MaxLength="32" FixedLength="false" Unicode="true" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Kabinet">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Nomer" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Otvetstvennyi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Tehnika" Relationship="Self.FK__Tehnika__Kabinet__534D60F1" FromRole="Kabinet" ToRole="Tehnika" />
+  </EntityType>
+  <EntityType Name="Kategoriya">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Tehnika" Relationship="Self.FK__Tehnika__Kategor__52593CB8" FromRole="Kategoriya" ToRole="Tehnika" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Users" Relationship="Self.FK__Users__Role_id__4BAC3F29" FromRole="Roles" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="Tehnika">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Inventory_number" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Kategoriya_id" Type="Int32" Nullable="false" />
+    <Property Name="Kabinet_id" Type="Int32" Nullable="false" />
+    <Property Name="Date_postupleniya" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Price" Type="Int32" Nullable="false" />
+    <Property Name="Kolichestvo" Type="Int32" Nullable="false" />
+    <Property Name="Sostoyanie" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Photo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Kabinet" Relationship="Self.FK__Tehnika__Kabinet__534D60F1" FromRole="Tehnika" ToRole="Kabinet" />
+    <NavigationProperty Name="Kategoriya" Relationship="Self.FK__Tehnika__Kategor__52593CB8" FromRole="Tehnika" ToRole="Kategoriya" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="First_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Middle_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Role_id" Type="Int32" Nullable="false" />
+    <Property Name="Is_blocked" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="Roles" Relationship="Self.FK__Users__Role_id__4BAC3F29" FromRole="Users" ToRole="Roles" />
+    <NavigationProperty Name="VhodHistory" Relationship="Self.FK__VhodHisto__User___5629CD9C" FromRole="Users" ToRole="VhodHistory" />
+  </EntityType>
+  <EntityType Name="VhodHistory">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="User_id" Type="Int32" />
+    <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Vhod_date" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Success" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="Users" Relationship="Self.FK__VhodHisto__User___5629CD9C" FromRole="VhodHistory" ToRole="Users" />
+  </EntityType>
+  <Association Name="FK__Tehnika__Kabinet__534D60F1">
+    <End Role="Kabinet" Type="Self.Kabinet" Multiplicity="1" />
+    <End Role="Tehnika" Type="Self.Tehnika" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kabinet">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Tehnika">
+        <PropertyRef Name="Kabinet_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Tehnika__Kategor__52593CB8">
+    <End Role="Kategoriya" Type="Self.Kategoriya" Multiplicity="1" />
+    <End Role="Tehnika" Type="Self.Tehnika" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kategoriya">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Tehnika">
+        <PropertyRef Name="Kategoriya_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__Role_id__4BAC3F29">
+    <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+    <End Role="Users" Type="Self.Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="Role_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__VhodHisto__User___5629CD9C">
+    <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+    <End Role="VhodHistory" Type="Self.VhodHistory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="VhodHistory">
+        <PropertyRef Name="User_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="UchetTehnikiEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="C__MigrationHistory" EntityType="Self.C__MigrationHistory" />
+    <EntitySet Name="Kabinet" EntityType="Self.Kabinet" />
+    <EntitySet Name="Kategoriya" EntityType="Self.Kategoriya" />
+    <EntitySet Name="Roles" EntityType="Self.Roles" />
+    <EntitySet Name="Tehnika" EntityType="Self.Tehnika" />
+    <EntitySet Name="Users" EntityType="Self.Users" />
+    <EntitySet Name="VhodHistory" EntityType="Self.VhodHistory" />
+    <AssociationSet Name="FK__Tehnika__Kabinet__534D60F1" Association="Self.FK__Tehnika__Kabinet__534D60F1">
+      <End Role="Kabinet" EntitySet="Kabinet" />
+      <End Role="Tehnika" EntitySet="Tehnika" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Tehnika__Kategor__52593CB8" Association="Self.FK__Tehnika__Kategor__52593CB8">
+      <End Role="Kategoriya" EntitySet="Kategoriya" />
+      <End Role="Tehnika" EntitySet="Tehnika" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__Role_id__4BAC3F29" Association="Self.FK__Users__Role_id__4BAC3F29">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__VhodHisto__User___5629CD9C" Association="Self.FK__VhodHisto__User___5629CD9C">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="VhodHistory" EntitySet="VhodHistory" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
